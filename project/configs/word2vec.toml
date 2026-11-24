@@ -1,0 +1,16 @@
+# Learn embeddings from training text only.
+seed = 42
+threshold = 0.5
+threshold_selection = "fixed"
+vector_size = 100
+window = 5
+min_count = 2
+workers = 1
+epochs = 10
+pooling = "mean"
+out_of_vocabulary = "zero_vector"
+
+[classifier]
+C = 1.0
+max_iter = 1000
+class_weight = "balanced"

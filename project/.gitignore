@@ -1,0 +1,18 @@
+# Local environment and downloaded model cache
+.venv/
+.runtime/
+
+# Generated Python files
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local settings and Office temporary files
+.env
+~$*
+
+# Files created when the experiments or data review are run again
+outputs/
+findinf/
+reports/
+data/interim/review_snapshots/

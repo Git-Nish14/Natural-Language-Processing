@@ -1,0 +1,25 @@
+# Local RTX 5060 8 GB settings; fixed before evaluating test scores.
+seed = 42
+threshold = 0.5
+threshold_selection = "fixed"
+device = "cuda"
+revision = "main"
+max_length = 256
+epochs = 3
+learning_rate = 0.00002
+train_batch_size = 16
+eval_batch_size = 16
+gradient_accumulation_steps = 1
+fp16 = false
+bf16 = true
+gradient_checkpointing = false
+log_every_steps = 100
+warmup_ratio = 0.1
+max_grad_norm = 1.0
+weight_decay = 0.01
+selection_metric = "validation_f1"
+
+[models]
+bert = "google-bert/bert-base-uncased"
+roberta = "FacebookAI/roberta-base"
+deberta = "microsoft/deberta-v3-base"

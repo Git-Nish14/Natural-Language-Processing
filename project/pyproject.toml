@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-injection-research"
+version = "0.1.0"
+description = "Reproducible experiments for Nish Patel's prompt injection detection project"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "pandas>=2.2", "pyarrow>=18", "scikit-learn>=1.5", "joblib>=1.4"]
+
+[project.optional-dependencies]
+transformers = ["torch>=2.4", "transformers>=4.45,<5", "sentencepiece>=0.2", "safetensors>=0.4", "protobuf>=4"]
+word2vec = ["gensim>=4.4,<5"]
+all = ["torch>=2.4", "transformers>=4.45,<5", "sentencepiece>=0.2", "safetensors>=0.4", "protobuf>=4", "gensim>=4.4,<5"]
+
+[tool.setuptools.packages.find]
+include = ["prompt_detection*"]
