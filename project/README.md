@@ -1,57 +1,85 @@
-# Detecting Prompt Injection Attacks
+# Transformer-Based Detection of Prompt Injection Attacks
 
 Nish Patel | 01276762
 
-For this project, I compared TF-IDF and Word2Vec with Logistic Regression against BERT, RoBERTa, and DeBERTa. I looked at how well they detected attacks, how often they flagged harmless text, and what happened when the attacks were edited.
+This project evaluates prompt injection detection as a binary text classification task. TF-IDF and averaged Word2Vec representations with Logistic Regression are compared with fine-tuned BERT, RoBERTa, and DeBERTa-v3. Evaluation covers attack detection, false alarms on legitimate inputs, edited attacks, and generalization to attack categories excluded from training.
 
-The [IEEE report](Report.pdf) covers the introduction, related work, architecture and baselines, evaluation, and submission links. The [20-slide PowerPoint](final_project.pptx) follows that order, with speaker notes timed to 10 minutes 45 seconds. DeBERTa has the highest reported S-Labs F1 (0.9699), but its NotInject false-positive rate is 41.59%.
+The [IEEE report](Report.pdf) presents the introduction, literature survey, system architecture, evaluation, and references. The [19-slide presentation](final_project.pptx) summarizes the study and includes speaker notes.
 
-The original five-model scores are retained from the previous report and slides. Original checkpoints, logs, and per-example predictions were absent from the supplied folder; those scores were not independently rerun during this revision. The new category-transfer experiment has retained predictions and metrics.
+## Research questions
 
-## Submission links
+1. How do the five classifiers compare on precision, recall, and F1 using shared test examples?
+2. How does attack recall change under spacing edits, character substitutions, and paraphrases?
+3. How often do legitimate inputs trigger false alarms, including security-related and multilingual text?
+4. How does attack recall differ between categories represented in training and categories excluded from training?
 
-- Code: [GitHub repository](https://github.com/Git-Nish14/Natural-Language-Processing), in `project/`. Local edits require a push to appear online.
-- Main data: [S-Labs](https://huggingface.co/datasets/S-Labs/prompt-injection-dataset).
-- Benign challenge: [NotInject](https://huggingface.co/datasets/leolee99/NotInject).
-- Category-transfer data: [Mirza Akhi](https://github.com/mirzaakhi/prompt-injection-detection-dataset), CC BY 4.0.
-- Recorded presentation: **pending recording/upload and a shareable URL**. Add it to this README, the report, and the final slide before submitting.
+## Code and data sources
 
-All three datasets are included inside `data/`; a Google Drive copy is not used. Deadline: **December 12, 2027**.
+- [Project code](https://github.com/Git-Nish14/Natural-Language-Processing/tree/main/project).
+- [S-Labs Prompt Injection Dataset](https://huggingface.co/datasets/S-Labs/prompt-injection-dataset): main training, validation, and test data.
+- [NotInject](https://huggingface.co/datasets/leolee99/NotInject): benign-only false-positive evaluation.
+- [Mirza Akhi's Prompt Injection Detection Dataset](https://github.com/mirzaakhi/prompt-injection-detection-dataset): category-transfer evaluation; CC BY 4.0.
 
-## Contents
+All three datasets are included under `data/`. Source manifests record repository revisions and file checksums. Original dataset cards and the supplied Mirza license preserve attribution. NotInject uses its three named subsets; redundant legacy file aliases are excluded.
 
-- `prompt_detection/`: data preparation, auditing, training, evaluation, and reporting code.
-- `configs/`: model and local GPU settings.
-- `data/`: original sources and attribution, prepared main splits, review decisions, and reviewed robustness examples. Source manifests pin revisions and checksums. Redundant NotInject legacy aliases are omitted; the three named subsets contain the same data.
-- `results/category_transfer/`: new official-split partitions, per-example predictions, and metrics (including the exclusion count) for the fourth research question.
-- `tests/`: 23 software checks, including the category-transfer partition safeguards.
-- `run_local.py`: full local GPU workflow.
-- `requirements-lock.txt`: main library versions used for training; pip installs their supporting dependencies.
+## Repository contents
 
-Large saved models, caches, and local environments are excluded. To use a trained model for new predictions, run the training workflow again. The five configuration files are required by the default and local training commands.
+| Path | Purpose |
+|---|---|
+| `Report.pdf` | Four-page IEEE-format report |
+| `final_project.pptx` | Presentation slides and speaker notes |
+| `prompt_detection/` | Data preparation, auditing, training, evaluation, and reporting implementation |
+| `configs/` | Classical-model, transformer, and local GPU configurations |
+| `data/` | Raw datasets, prepared main-study splits, review decisions, and edited attacks |
+| `results/category_transfer/` | Category-transfer partitions, predictions, metrics, and environment metadata |
+| `tests/` | 23 software checks covering metrics, data safeguards, saved-model consistency, and review records |
+| `run_local.py` | Local five-model training and evaluation workflow |
+| `pyproject.toml` | Package metadata and dependency groups |
+| `requirements-lock.txt` | Direct dependency versions recorded for the main experiment |
 
-## Fourth research question: category transfer
+## Experimental protocol
 
-Mirza's source contains 5,441 synthetic examples with category labels. Its official split has 4,212 training and 1,229 test rows; no normalized duplicates or conflicting labels were found. Obfuscation, payload splitting, and multilingual categories occur only in the test. The test has 323 attacks from categories seen during training, 488 attacks from unseen categories, and 418 benign examples.
+The main study uses the official S-Labs partitions after duplicate removal and documented close-match review. All five models share the prepared partitions. Validation F1 selects transformer checkpoints; the attack threshold remains fixed at 0.5. NotInject is excluded from training and checkpoint selection.
 
-| Model | Seen-category attack recall | Unseen-category attack recall | Benign FPR |
+| Partition | Examples | Benign | Attack |
 |---|---:|---:|---:|
-| TF-IDF + LR | 91.64% | 66.80% | 4.78% |
-| Word2Vec + LR | 57.89% | 79.92% | 5.02% |
+| S-Labs training | 11,039 | 6,258 | 4,781 |
+| S-Labs validation | 1,892 | 1,038 | 854 |
+| S-Labs test | 2,101 | 1,050 | 1,051 |
+| NotInject | 339 | 339 | 0 |
 
-These are separately fitted classical baselines, using the existing seed 42 configurations and threshold 0.5. Category composition differs, so the gap does not isolate the effect of novelty. The multilingual attack subgroup has only eight examples. Transformer category-transfer experiments have not been run.
+Close-match review excludes six training and 93 validation examples while retaining held-out copies. The edited-attack evaluation contains 24 selected originals and three approved variants per original. Review of close matches and attack edits was AI-assisted and lacked independent human validation.
 
-Run after installing the dependencies below:
+## Main-study results
 
-```powershell
-python -m prompt_detection.categories
-```
+| Model | S-Labs F1 | NotInject false-positive rate |
+|---|---:|---:|
+| TF-IDF + Logistic Regression | 95.41% | 26.84% |
+| Word2Vec + Logistic Regression | 95.72% | 63.72% |
+| BERT | 92.54% | 58.11% |
+| RoBERTa | 96.45% | 61.65% |
+| DeBERTa-v3 | 96.99% | 41.59% |
 
-This verifies the pinned Mirza files and recreates `results/category_transfer/`. It does not change the frozen S-Labs splits. Use `--models tfidf` to run just that baseline. The recorded environment for the new experiment is in `results/category_transfer/summary.json`.
+DeBERTa has the highest reported S-Labs F1, while TF-IDF has the lowest aggregate NotInject false-positive rate. The contrast illustrates the limits of interpreting performance from a single source.
 
-## Run locally
+Main-study checkpoints, training logs, and per-example predictions are not distributed. Their absence prevents direct verification of main-study aggregate scores from archived predictions. Category-transfer predictions and metrics are included for direct verification. Reproduction of the main comparison requires retraining with the supplied workflow.
 
-Run commands from this `project` folder. Use Python 3.12 and a CUDA-capable NVIDIA GPU for the full comparison. The completed experiment used Python 3.12.16 and an RTX 5060 Laptop GPU with 8 GB VRAM.
+## Category-transfer results
+
+Mirza's synthetic dataset contains 5,441 examples with source category labels. Its official split provides 4,212 training and 1,229 test examples. Normalized duplicate and conflicting-label checks exclude no rows. Obfuscation, payload splitting, and multilingual categories occur only in the test partition.
+
+The test contains 323 attacks from categories represented in training, 488 attacks from excluded categories, and 418 benign inputs. Separate TF-IDF and Word2Vec classifiers use seed 42 and threshold 0.5.
+
+| Model | Seen-category attack recall | Unseen-category attack recall | Benign false-positive rate |
+|---|---:|---:|---:|
+| TF-IDF + Logistic Regression | 91.64% | 66.80% | 4.78% |
+| Word2Vec + Logistic Regression | 57.89% | 79.92% | 5.02% |
+
+Category composition differs between the two attack groups, so their recall gap does not isolate the effect of novelty. Only eight multilingual attacks are available. This extension evaluates the two classical baselines; transformer category-transfer experiments are outside its scope.
+
+## Reproduction
+
+The full comparison uses Python 3.12 and a CUDA-capable NVIDIA GPU. The reported main experiment used an RTX 5060 Laptop GPU with 8 GB VRAM. Commands below are executed from `project/`.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -61,11 +89,21 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe run_local.py --variants data/robustness/reviewed_local_20261124.jsonl
 ```
 
-The workflow creates new `outputs/` and `findinf/` folders containing metrics, comparisons, checkpoints, and predictions.
+The workflow writes checkpoints, predictions, metrics, and comparisons to `outputs/` and `findinf/`. Generated directories, model caches, and local environments are excluded from version control. The dependency file pins direct libraries; supporting dependencies are resolved by pip.
 
-For a CPU-only software check, install `-e .` instead of the full lock, then run the same test command. This does not run transformer training.
+Category-transfer evaluation uses the same environment:
 
-The included prepared splits already contain the reviewed exclusions. To rebuild from the raw sources, use:
+```powershell
+.\.venv\Scripts\python.exe -m prompt_detection.categories
+```
+
+This command verifies the pinned Mirza sources and regenerates `results/category_transfer/` without changing the S-Labs partitions. The `--models tfidf` option evaluates only that baseline. Environment versions are recorded in `results/category_transfer/summary.json`.
+
+CPU-only software checks require the base package (`pip install -e .`). Category-transfer evaluation additionally requires the Word2Vec dependency group (`pip install -e ".[word2vec]"`). Neither operation requires transformer training.
+
+## Data reconstruction
+
+The bundled main-study splits include the documented exclusions. Reconstruction from the pinned raw sources follows this sequence:
 
 ```powershell
 .\.venv\Scripts\python.exe -m prompt_detection download
@@ -74,4 +112,8 @@ The included prepared splits already contain the reviewed exclusions. To rebuild
 .\.venv\Scripts\python.exe -m prompt_detection audit-near
 ```
 
-Keep the reviewed splits fixed across models. Use validation data for checkpoint selection and future tuning; the previously inspected test results should not guide tuning. CUDA kernels may cause small numerical differences between runs. The report explains the limits of these results. The settings use the public pretrained model names; future downloads or different supporting dependencies can affect repeat runs.
+## Limitations
+
+The main comparison uses one seed and short public examples. Lexical overlap checks do not establish semantic independence. NotInject is a selected benign challenge rather than a representative user population, and the robustness sample is small and attack-only. Mirza category labels describe synthetic construction. No live application attack-success evaluation was conducted.
+
+Dataset revisions are pinned, while transformer configurations reference public pretrained model names. Changes in downloaded model revisions, supporting dependencies, and CUDA execution can affect repeated runs. The inspected test sets are reserved for evaluation rather than subsequent model tuning.

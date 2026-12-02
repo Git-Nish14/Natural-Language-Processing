@@ -1,5 +1,5 @@
 # Direct library versions from the completed run.
-# Use Python 3.12 on Windows; the full workflow needs an NVIDIA GPU.
+# Environment: Python 3.12 on Windows; NVIDIA GPU for the full workflow.
 # Pip installs supporting dependencies automatically; their versions are not pinned here.
 --extra-index-url https://download.pytorch.org/whl/cu128
 -e .[all]
