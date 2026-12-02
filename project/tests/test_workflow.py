@@ -1,4 +1,4 @@
-"""Small checks to run later; these do not download or fine-tune a model."""
+"""Check saved-model consistency, split safeguards, review records, and downloads."""
 
 import json
 import logging

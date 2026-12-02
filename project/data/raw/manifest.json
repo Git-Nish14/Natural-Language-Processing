@@ -64,30 +64,11 @@
       "revision": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
       "sha256": "a5a8c1b3b851b0b5acc3b6caf8bfee26d7da631b2967dd31ca90358df8883feb",
       "bytes": 11183
-    },
-    {
-      "dataset": "notinject",
-      "path": "data/raw/notinject/data/test-00000-of-00001.parquet",
-      "url": "https://huggingface.co/datasets/leolee99/NotInject/resolve/847ae76cf8fea5ed325429e569ae8cfef022d2e0/data/test-00000-of-00001.parquet",
-      "revision": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
-      "sha256": "d5c685b123570c092a0f374ba6bdf324b2026d905a2751a243eb2bb360d411a8",
-      "bytes": 13009
-    },
-    {
-      "dataset": "notinject",
-      "path": "data/raw/notinject/data/train-00000-of-00001.parquet",
-      "url": "https://huggingface.co/datasets/leolee99/NotInject/resolve/847ae76cf8fea5ed325429e569ae8cfef022d2e0/data/train-00000-of-00001.parquet",
-      "revision": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
-      "sha256": "5b1d3a8ec341205305efd8c6d2cabeb5ba0f594dd8726b08ee7fde1a46ddc6ec",
-      "bytes": 10859
-    },
-    {
-      "dataset": "notinject",
-      "path": "data/raw/notinject/data/validation-00000-of-00001.parquet",
-      "url": "https://huggingface.co/datasets/leolee99/NotInject/resolve/847ae76cf8fea5ed325429e569ae8cfef022d2e0/data/validation-00000-of-00001.parquet",
-      "revision": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
-      "sha256": "a5a8c1b3b851b0b5acc3b6caf8bfee26d7da631b2967dd31ca90358df8883feb",
-      "bytes": 11183
     }
+  ],
+  "omitted_redundant_aliases": [
+    "data/raw/notinject/data/test-00000-of-00001.parquet",
+    "data/raw/notinject/data/train-00000-of-00001.parquet",
+    "data/raw/notinject/data/validation-00000-of-00001.parquet"
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "repository": "https://github.com/mirzaakhi/prompt-injection-detection-dataset",
+  "revision": "3e3250d37310361b485dddf5c88e9bfbbe108937",
+  "files": [
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/mirzaakhi/prompt-injection-detection-dataset/3e3250d37310361b485dddf5c88e9bfbbe108937/README.md",
+      "sha256": "d32738a9c25be1b8a7cfa397328d01ce97a38f62ce97575084527f9265d85d36",
+      "bytes": 4014
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/mirzaakhi/prompt-injection-detection-dataset/3e3250d37310361b485dddf5c88e9bfbbe108937/LICENSE",
+      "sha256": "a5ed16a93ec7988c6344d8baa1e4ddf9d4fb9267637f0d372e5d81d0bf392bb2",
+      "bytes": 845
+    },
+    {
+      "path": "prompt_injection_dataset.csv",
+      "url": "https://raw.githubusercontent.com/mirzaakhi/prompt-injection-detection-dataset/3e3250d37310361b485dddf5c88e9bfbbe108937/prompt_injection_dataset.csv",
+      "sha256": "eb748eb8104f0a736934bf4f3c96335801010b09e17467fd4aadc1c1ae7bbced",
+      "bytes": 1082123
+    }
+  ]
+}
